@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Management System</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+        justify-content: center;
+      }
+
+      form input,
+      form button {
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      form input {
+        flex: 1 1 150px;
+        min-width: 120px;
+      }
+
+      form button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 10px 20px;
+      }
+
+      form button:hover {
+        background-color: #218838;
+      }
+
+      .table-container {
+        overflow-x: auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+      }
+
+      th,
+      td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+      }
+
+      th {
+        background-color: #28a745;
+        color: white;
+      }
+
+      .delete-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .delete-btn:hover {
+        background-color: #c82333;
+      }
+
+      @media (max-width: 600px) {
+        form {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        form input,
+        form button {
+          width: 100%;
+        }
+
+        table {
+          font-size: 14px;
+        }
+
+        th,
+        td {
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Employee Management System</h1>
+
+      <form id="employeeForm">
+        <input type="text" id="empName" placeholder="Employee Name" required />
+        <input type="text" id="empPosition" placeholder="Position" required />
+        <input
+          type="text"
+          id="empDepartment"
+          placeholder="Department"
+          required
+        />
+        <button type="submit">Add Employee</button>
+      </form>
+
+      <div class="table-container">
+        <table id="employeeTable">
+          <thead>
+            <tr>
+              <th>Emp.No</th>
+              <th>Name</th>
+              <th>Position</th>
+              <th>Department</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rows will be added here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const employeeForm = document.getElementById("employeeForm");
+      const employeeTableBody = document.querySelector("#employeeTable tbody");
+      let employees = [];
+
+      employeeForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("empName").value.trim();
+        const position = document.getElementById("empPosition").value.trim();
+        const department = document
+          .getElementById("empDepartment")
+          .value.trim();
+
+        if (name && position && department) {
+          employees.push({ name, position, department });
+          renderEmployees();
+          employeeForm.reset();
+        }
+      });
+
+      function renderEmployees() {
+        employeeTableBody.innerHTML = "";
+
+        employees.forEach((employee, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${employee.name}</td>
+          <td>${employee.position}</td>
+          <td>${employee.department}</td>
+          <td><button class="delete-btn" onclick="deleteEmployee(${index})">Delete</button></td>
+        `;
+          employeeTableBody.appendChild(row);
+        });
+      }
+
+      function deleteEmployee(index) {
+        employees.splice(index, 1);
+        renderEmployees();
+      }
+    </script>
+  </body>
+</html>
